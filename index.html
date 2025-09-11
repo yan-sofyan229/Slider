@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Slider</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="slider-layout">
+        <div class="slider-container">
+            <!-- Slide 1 - Hanya yang pertama yang active -->
+            <div class="slider active">
+                <img src="images/slider_1.jpg" alt="Mountain landscape">
+                <div class="caption">
+                    <h1>Selamat Datang</h1>
+                    <p>Projek Hari Ini Adalah Membuat Slider Dengan JavaScript</p>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Tidak ada class active -->
+            <div class="slider">
+                <img src="images/slider_2.jpg" alt="Forest path">
+                <div class="caption">
+                    <h1>Belajar Slider</h1>
+                    <p>Dengan HTML, CSS dan JavaScript</p>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Tidak ada class active -->
+            <div class="slider">
+                <img src="images/slider_3.jpg" alt="Mountain view">
+                <div class="caption">
+                    <h1>Belajar DOM</h1>
+                    <p>Document Object Model di JavaScript</p>
+                </div>
+            </div>
+
+            <!-- Navigation buttons -->
+            <button class="nav prev">&#10094;</button>
+            <button class="nav next">&#10095;</button>
+
+            <!-- Dots container - akan diisi oleh JavaScript -->
+            <div class="dots-container"></div>
+        </div>
+    </div>
+
+    <!-- Link ke file JavaScript - PERBAIKI: script.js bukan scirpt.js -->
+    <script src="script.js"></script>
+</body>
+
+</html>

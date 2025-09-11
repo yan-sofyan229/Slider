@@ -1,0 +1,159 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: white;
+}
+
+.slider-layout {
+    display: flex;
+    justify-content: center;
+}
+
+.slider-container {
+    position: relative; /* PERBAIKI: relative bukan absolute */
+    width: 90%;
+    max-width: 1200px;
+    height: 500px;
+    margin: 0 auto;
+    margin-top: 100px;
+    border-radius: 12px; 
+    box-shadow: 0 10px 25px grey;
+    overflow: hidden;
+}
+
+.slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out; /* PERBAIKI: 1s ease-in-out bukan "is" */
+}
+
+.slider.active {
+    opacity: 1;
+}
+
+/* PERBAIKI: img selector dan width 100% bukan 10% */
+.slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    color: azure;
+    background-color: rgba(134, 134, 134, 0.8);
+    text-align: left;
+    padding: 30px 50px; /* PERBAIKI: padding yang lebih baik */
+}
+
+.caption h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: bold;
+}
+
+.caption p {
+    font-size: 1rem; 
+    margin: 5px 0 0 0; /* PERBAIKI: margin yang lebih baik */
+}
+
+.nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9); /* PERBAIKI: semi-transparent */
+    border: none;
+    font-size: 2rem;
+    padding: 15px;
+    cursor: pointer;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+    z-index: 10;
+    color: #333;
+}
+
+.nav:hover {
+    background: rgba(255, 255, 255, 1);
+}
+
+.nav.prev {
+    left: 20px; /* PERBAIKI: beri jarak dari tepi */
+    border-radius: 0 20px 20px 0;
+}
+
+/* PERBAIKI: selector untuk next button */
+.nav.next {
+    right: 20px; /* PERBAIKI: beri jarak dari tepi */
+    border-radius: 20px 0 0 20px;
+}
+
+.dots-container {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.dot.active, .dot:hover {
+    background-color: white; /* PERBAIKI: white lebih kontras */
+    transform: scale(1.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .slider-container {
+        width: 95%;
+        height: 300px;
+        margin-top: 50px;
+    }
+    
+    .caption {
+        padding: 20px 30px;
+    }
+    
+    .caption h1 {
+        font-size: 1.2rem;
+    }
+    
+    .caption p {
+        font-size: 0.9rem;
+    }
+    
+    .nav {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .nav.prev {
+        left: 10px;
+    }
+    
+    .nav.next {
+        right: 10px;
+    }
+}
